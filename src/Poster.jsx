@@ -17,7 +17,7 @@ function PaperPoster({ title, year }) {
     <path key="a" d="M0 150 L100 74 V150Z" />,
     <path key="a" d="M0 118h100v7H0zM0 131h100v7H0zM0 144h100v6H0z" />,
     <path key="a" d="M50 150 0 96V150ZM50 150 100 96V150ZM50 150 38 90H62Z" />,
-  ][(h >> 4) % 4];
+  ][(h >>> 4) % 4];
   return (
     <span className="paper" style={{ background: bg, color: ink }} aria-hidden="true">
       <svg viewBox="0 0 100 150" fill="currentColor" opacity=".2">{art}</svg>
