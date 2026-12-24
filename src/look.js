@@ -1,14 +1,16 @@
 // Every movie gets a "look": a palette and a cut-paper scene. The same movie keeps it across the app.
+//   act: buttons and credit blocks, when pop is too dark to carry them
+//   on: text placed on the sky color
 //   sky: the flood color   fig: big shapes   pop: one loud accent   ground: where the title stands   type: title color
 export const PALETTES = [
   { sky: "#ff5a36", fig: "#8f1d2c", pop: "#ffd23f", ground: "#1b1230", type: "#fff1dc" },
-  { sky: "#ffc52e", fig: "#e8432e", pop: "#fff6e0", ground: "#12324a", type: "#ffd75e" },
+  { sky: "#ffc52e", fig: "#cb3220", pop: "#fff6e0", ground: "#12324a", type: "#ffd75e" },
   { sky: "#3cbccd", fig: "#0e5266", pop: "#ffe04d", ground: "#c92c1b", type: "#fff1dc" },
   { sky: "#f79cc0", fig: "#a3275f", pop: "#ff4b2b", ground: "#3b1030", type: "#ffd3e2" },
-  { sky: "#2447cf", fig: "#0f1f73", pop: "#ff7a45", ground: "#f5bb0c", type: "#10163f" },
+  { sky: "#2447cf", on: "#fff6e6", fig: "#0f1f73", pop: "#ff7a45", ground: "#f5bb0c", type: "#10163f" },
   { sky: "#84cf55", fig: "#1d6b3a", pop: "#fff04d", ground: "#0f3320", type: "#f4ffd9" },
-  { sky: "#f4e3c3", fig: "#d13a1f", pop: "#1d1a2b", ground: "#1d1a2b", type: "#f4e3c3" },
-  { sky: "#6f43d6", fig: "#2f176b", pop: "#ffb02e", ground: "#ff6f4e", type: "#230f4a" },
+  { sky: "#f4e3c3", fig: "#d13a1f", pop: "#1d1a2b", act: "#ffb52e", ground: "#1d1a2b", type: "#f4e3c3" },
+  { sky: "#6f43d6", on: "#fff6e6", fig: "#2f176b", pop: "#ffb02e", ground: "#ff6f4e", type: "#230f4a" },
 ];
 const SCENES = ["moon", "city", "stairs", "lights", "sea", "forest", "peaks", "desert"];
 const HINTS = [
@@ -43,7 +45,7 @@ export function lookOf(movie, before) {
   }
   return looks.get(id);
 }
-export const vars = ({ colors: c }) => ({ "--sky": c.sky, "--fig": c.fig, "--pop": c.pop, "--ground": c.ground, "--type": c.type });
+export const vars = ({ colors: c }) => ({ "--sky": c.sky, "--fig": c.fig, "--pop": c.pop, "--act": c.act || c.pop, "--ground": c.ground, "--type": c.type, "--on": c.on || "#17131f" });
 // The drawn stand-in poster uses a different palette and scene, so it stands out from the backdrop
 export const posterLook = (look) => {
   const p = (look.p + 3) % PALETTES.length;

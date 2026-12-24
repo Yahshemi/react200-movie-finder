@@ -35,7 +35,7 @@ function useResults(word, type) {
       const ids = new Set(old.map((m) => m.imdbID)); // OMDb sometimes repeats a title
       const items = [...old, ...got.items.filter((m) => !ids.has(m.imdbID) && ids.add(m.imdbID))];
       items.forEach((m, i) => { seen.set(m.imdbID, m); lookOf(m, items[i - 1]); });
-      lists.set(key, { ...got, items, page, more: got.items.length > 0 && page * 10 < got.total && page < 100 });
+      lists.set(key, { ...got, items, page, more: got.items.length > 0 && items.length < got.total && page * 10 < got.total && page < 100 });
       if (live.current === key) setWork({ key, busy: false, error: null });
       else redraw((n) => n + 1);
       return items.length > old.length;
