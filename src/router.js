@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 
 // Hash routes, so old links like #/movie/tt0078748 still work:
 //   #/              home
-//   #/?s=alien&type=movie
+//   #/?s=alien&type=movie&view=all
 //   #/movie/tt0078748
 const read = () => window.location.hash.slice(1) || "/";
 let current = read(), moves = 0;
@@ -33,9 +33,9 @@ export function useRoute() {
   const path = useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => current);
   const id = path.match(/^\/movie\/(tt\d+)/)?.[1];
   const q = new URLSearchParams(path.split("?")[1] || "");
-  return { path, id, s: q.get("s") || "", type: q.get("type") || "" };
+  return { path, id, s: q.get("s") || "", type: q.get("type") || "", view: q.get("view") === "all" ? "all" : "" };
 }
-export const searchPath = (s, type) => `/?${new URLSearchParams({ ...(s && { s }), ...(type && { type }) })}`.replace(/\?$/, "");
+export const searchPath = (s, type, view) => `/?${new URLSearchParams({ ...(s && { s }), ...(type && { type }), ...(view && { view }) })}`.replace(/\?$/, "");
 export const linkTo = (to, opts) => ({
   href: "#" + to,
   onClick: (e) => {

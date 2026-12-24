@@ -1,6 +1,6 @@
 # Movie Finder
 
-Type a title on the marquee and find the movie: poster, plot, cast and ratings. Built with Vite, React and Tailwind, using the [OMDb API](https://www.omdbapi.com/).
+Name a movie and flip through the results one at a time. Each one gets its own full-screen cut-paper scene, inspired by classic film title sequences and Polish movie posters. Built with Vite, React and Tailwind, using the [OMDb API](https://www.omdbapi.com/).
 
 ## Run it
 
@@ -28,8 +28,11 @@ Dragging `dist/` onto Netlify won't work for this app: it leaves out the functio
 ## How it's put together
 
 - `netlify/functions/omdb.js`: the only code that talks to OMDb. It keeps the key private, turns OMDb's errors into clear ones, and caches repeat searches to save the daily allowance.
-- `src/App.jsx`: the search and detail screens
-- `src/Marquee.jsx`, `src/Poster.jsx`: the lit sign, and the drawn poster used when OMDb has none
+- `src/App.jsx`: the screens: one at a time, see all, and the movie page
+- `src/look.js`: the color palettes, and the words in a title that pick a scene ("sea", "night", "city")
+- `src/Scene.jsx`: the eight cut-paper scenes, drawn in code to fit any screen
+- `src/Cut.jsx`: the cut-out title lettering
+- `src/Poster.jsx`: movie posters, and the paper one used when OMDb has none
 - `src/api.js`: browser side of the search, and the error messages
 - `src/router.js`: page addresses. Old links like `#/movie/tt0078748` still work.
 - `src/index.css`: colors and styling
