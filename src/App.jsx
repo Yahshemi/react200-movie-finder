@@ -121,6 +121,7 @@ function Frame({ m, dir, leaving }) {
 }
 
 function Reel({ word, s, res }) {
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
   const { key, list, busy, more, error, retry } = res;
   const [at, setAt] = useState(() => Math.min(spots.get(key) || 0, list.items.length - 1));
   const [last, setLast] = useState(null); // the frame being covered
