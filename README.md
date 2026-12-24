@@ -1,21 +1,38 @@
-# Movie-Finder
+# Movie Finder
 
-This is a movie finder where the user is able to input a desired movie, and in return will recieve the movie and the poster of the movie. This app uses React-Redux, and the OMDB API
+Type a title on the marquee and find the movie: poster, plot, cast and ratings. Built with Vite, React and Tailwind, using the [OMDb API](https://www.omdbapi.com/).
 
-## Installation
+## Run it
+
+Needs Node 20.19+ or 22.12+.
 
 ```bash
-clone the project
-
 npm install
-
-npm run build
-
-npm run start
+npm run demo
 ```
 
-[Flat Icon](https://www.flaticon.com/) [Color Hunt](https://colorhunt.co/).
+`npm run demo` uses a few sample titles and needs no key. For live search:
 
-## Check Me Out
+1. Get a key at https://www.omdbapi.com/apikey.aspx
+2. Copy `.env.example` to `.env` and paste the key after `OMDB_API_KEY=`
+3. Run `npm run dev`
 
-[CLICK HERE](https://yw-react200-movie-finder.herokuapp.com/)
+## Put it online (Netlify)
+
+1. In Netlify, choose **Add new project > Import an existing project** and pick this repo. The build settings come from `netlify.toml`.
+2. Under **Project configuration > Environment variables**, add `OMDB_API_KEY`.
+3. Deploy. If you add the key after the first deploy, trigger a new one.
+
+Dragging `dist/` onto Netlify won't work for this app: it leaves out the function that holds the key, so search would fail.
+
+## How it's put together
+
+- `netlify/functions/omdb.js`: the only code that talks to OMDb. It keeps the key private, turns OMDb's errors into clear ones, and caches repeat searches to save the daily allowance.
+- `src/App.jsx`: the search and detail screens
+- `src/Marquee.jsx`, `src/Poster.jsx`: the lit sign, and the drawn poster used when OMDb has none
+- `src/api.js`: browser side of the search, and the error messages
+- `src/router.js`: page addresses. Old links like `#/movie/tt0078748` still work.
+- `src/index.css`: colors and styling
+- `src/demo.js`: the sample titles
+
+`npm test` checks the function. OMDb data is licensed CC BY-NC 4.0, which means non-commercial use.
