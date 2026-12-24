@@ -22,8 +22,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource-variable/league-gothic": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/londrina-solid": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
     "tailwindcss": "^4.3.5",
